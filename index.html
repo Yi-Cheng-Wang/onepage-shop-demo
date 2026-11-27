@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>手作麻糬老舖｜一頁式網站示範</title>
+<meta name="description" content="一頁式網站示範頁：品牌故事、產品、年節禮盒預購、門市資訊。內容皆為暫放。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#faf5ec; --paper-2:#f3eadb; --ink:#3a2a20; --ink-soft:#6b584b;
+    --red:#b23a2e; --red-deep:#8f2a20; --gold:#b8894a; --line:#e2d5c0; --white:#fffdf8;
+    --serif:"Noto Serif TC","Songti TC",serif; --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.8;font-size:16px;-webkit-font-smoothing:antialiased}
+  img,svg{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  .demo-bar{background:var(--ink);color:#f6ead9;font-size:13px;text-align:center;padding:6px 16px;letter-spacing:.04em}
+
+  header.nav{position:sticky;top:0;z-index:20;background:rgba(250,245,236,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:900;font-size:20px;letter-spacing:.12em;text-decoration:none}
+  .seal{width:34px;height:34px;border-radius:6px;background:var(--red);color:#fff;display:grid;place-items:center;font-size:18px;font-family:var(--serif);font-weight:900;letter-spacing:0}
+  .nav nav{display:none;gap:26px;font-size:15px}
+  .nav nav a{text-decoration:none;color:var(--ink-soft)}
+  .nav nav a:hover{color:var(--red)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:1.5px solid transparent;font-size:16px;cursor:pointer;font-family:inherit;min-height:48px}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-red:hover{background:var(--red-deep)}
+  .btn-line{background:#06c755;color:#fff}
+  .btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+  .btn-sm{padding:8px 16px;min-height:40px;font-size:14px}
+
+  .hero{padding:44px 0 36px;overflow:hidden}
+  .hero .wrap{display:grid;gap:28px;align-items:center}
+  .eyebrow{font-size:14px;letter-spacing:.3em;color:var(--red);font-weight:700}
+  h1{font-family:var(--serif);font-weight:900;font-size:clamp(34px,8.5vw,58px);line-height:1.25;margin:10px 0 16px;letter-spacing:.06em}
+  h1 em{font-style:normal;color:var(--red)}
+  .lead{color:var(--ink-soft);font-size:17px;max-width:30em;margin:0 0 24px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .hero-art{position:relative;aspect-ratio:1/1;max-width:440px;margin:0 auto;width:100%}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:30px;border-top:1px solid var(--line);padding-top:18px;max-width:440px}
+  .facts b{display:block;font-family:var(--serif);font-size:26px;color:var(--red);line-height:1.2}
+  .facts span{font-size:13px;color:var(--ink-soft)}
+
+  section{padding:56px 0}
+  .alt{background:var(--paper-2)}
+  .sec-head{text-align:center;margin-bottom:34px}
+  .sec-head small{display:block;color:var(--gold);letter-spacing:.35em;font-size:13px;font-weight:700}
+  h2{font-family:var(--serif);font-weight:900;font-size:clamp(26px,6vw,36px);margin:6px 0 0;letter-spacing:.1em}
+  .sec-head h2::after{content:"";display:block;width:44px;height:3px;background:var(--red);margin:14px auto 0;border-radius:2px}
+
+  .story{display:grid;gap:26px;align-items:center}
+  .story p{margin:0 0 14px;color:var(--ink-soft)}
+  .story p strong{color:var(--ink)}
+  .steps{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+  .steps li{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+  .steps i{font-style:normal;font-family:var(--serif);font-weight:900;color:var(--red);font-size:22px;line-height:1.3}
+  .steps b{display:block}
+  .steps span{font-size:14px;color:var(--ink-soft)}
+
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(2,1fr)}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+  .card .pic{aspect-ratio:4/3;display:grid;place-items:center}
+  .card .body{padding:14px 16px 18px}
+  .card h3{font-family:var(--serif);font-size:19px;margin:0 0 2px;letter-spacing:.06em}
+  .card p{margin:0;font-size:14px;color:var(--ink-soft);line-height:1.6}
+  .price{margin-top:10px;font-weight:700;color:var(--red)}
+  .price small{color:var(--ink-soft);font-weight:400}
+  .tag{display:inline-block;font-size:12px;background:var(--red);color:#fff;border-radius:4px;padding:1px 8px;margin-left:6px;vertical-align:middle;letter-spacing:.05em}
+
+  .gift{display:grid;gap:26px}
+  .gift-box{background:var(--red);color:#fff7ee;border-radius:22px;padding:28px 24px;position:relative;overflow:hidden}
+  .gift-box h3{font-family:var(--serif);font-size:26px;margin:0 0 8px;letter-spacing:.1em}
+  .gift-box ul{margin:14px 0 0;padding-left:1.2em}
+  .gift-box .big{font-family:var(--serif);font-size:34px;font-weight:900;margin-top:14px}
+  .gift-box .big small{font-size:15px;font-weight:500;opacity:.85}
+  form{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:24px}
+  form h3{font-family:var(--serif);margin:0 0 14px;font-size:22px;letter-spacing:.08em}
+  label{display:block;font-size:14px;font-weight:700;margin:12px 0 6px}
+  input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink);min-height:48px}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+  .row{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+  .note{font-size:13px;color:var(--ink-soft);margin:12px 0 0}
+  .ok{display:none;margin-top:14px;background:#eef7ec;border:1px solid #bcdcb5;color:#2c5a25;border-radius:10px;padding:12px 14px;font-size:14px}
+
+  .info{display:grid;gap:20px}
+  .info dl{margin:0;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:8px 20px}
+  .info dl div{display:grid;grid-template-columns:5.5em 1fr;gap:10px;padding:14px 0;border-bottom:1px dashed var(--line)}
+  .info dl div:last-child{border-bottom:0}
+  .info dt{font-weight:700;color:var(--red)}
+  .info dd{margin:0}
+  .map{border-radius:18px;border:1px solid var(--line);background:repeating-linear-gradient(45deg,#efe5d3,#efe5d3 12px,#f5eddf 12px,#f5eddf 24px);min-height:220px;display:grid;place-items:center;color:var(--ink-soft);font-size:14px;text-align:center;padding:20px}
+
+  footer{background:var(--ink);color:#d9c9b6;padding:30px 0 96px;font-size:14px;text-align:center}
+  footer b{color:#fff;font-family:var(--serif);letter-spacing:.15em;font-size:18px}
+  .dock{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,253,248,.97);border-top:1px solid var(--line);padding:10px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+  @media (min-width:820px){
+    .nav nav{display:flex}
+    .hero{padding:72px 0 56px}
+    .hero .wrap{grid-template-columns:1.05fr .95fr;gap:40px}
+    .story{grid-template-columns:1fr 1fr;gap:48px}
+    .grid{grid-template-columns:repeat(3,1fr);gap:22px}
+    .gift{grid-template-columns:.9fr 1.1fr;align-items:start}
+    .info{grid-template-columns:1fr 1fr}
+    section{padding:80px 0}
+    .dock{display:none}
+    footer{padding-bottom:30px}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-bar">示範頁面｜店名、文字、價格、照片皆為暫放，正式版會換成您的內容</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="seal">糬</span>手作麻糬老舖</a>
+    <nav>
+      <a href="#story">我們的故事</a>
+      <a href="#products">產品</a>
+      <a href="#gift">年節禮盒</a>
+      <a href="#visit">門市資訊</a>
+    </nav>
+    <a class="btn btn-red btn-sm" href="#gift">預購禮盒</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">每日現做・不放隔夜</div>
+        <h1>一口軟糯，<br>是<em>三十年</em>的手感。</h1>
+        <p class="lead">清晨四點開始蒸米、搥打、包餡。我們只做當天賣得完的量，讓您吃到的每一顆，都是今天的。</p>
+        <div class="cta">
+          <a class="btn btn-red" href="#gift">預購年節禮盒</a>
+          <a class="btn btn-ghost" href="#products">看看有哪些口味</a>
+        </div>
+        <div class="facts">
+          <div><b>30 年</b><span>在地經營</span></div>
+          <div><b>6 種</b><span>經典口味</span></div>
+          <div><b>當日</b><span>現做現賣</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 440 440" role="img">
+          <circle cx="220" cy="220" r="205" fill="#f3e6d0"/>
+          <circle cx="220" cy="220" r="205" fill="none" stroke="#e2d0b0" stroke-width="2" stroke-dasharray="3 9"/>
+          <ellipse cx="220" cy="318" rx="165" ry="30" fill="#8a5a3c" opacity=".9"/>
+          <ellipse cx="220" cy="310" rx="165" ry="30" fill="#a9744f"/>
+          <ellipse cx="220" cy="306" rx="140" ry="22" fill="#c08a62"/>
+          <g>
+            <ellipse cx="150" cy="262" rx="70" ry="52" fill="#fffaf1"/>
+            <ellipse cx="150" cy="262" rx="70" ry="52" fill="none" stroke="#eadfcb" stroke-width="2"/>
+            <ellipse cx="128" cy="244" rx="20" ry="10" fill="#fff" opacity=".9"/>
+          </g>
+          <g>
+            <ellipse cx="292" cy="266" rx="68" ry="50" fill="#f2c9c4"/>
+            <ellipse cx="292" cy="266" rx="68" ry="50" fill="none" stroke="#e3b0aa" stroke-width="2"/>
+            <ellipse cx="272" cy="248" rx="18" ry="9" fill="#fbe3df" opacity=".95"/>
+          </g>
+          <g>
+            <ellipse cx="222" cy="200" rx="72" ry="54" fill="#cfd9a8"/>
+            <ellipse cx="222" cy="200" rx="72" ry="54" fill="none" stroke="#b7c38b" stroke-width="2"/>
+            <ellipse cx="200" cy="181" rx="20" ry="10" fill="#e6edc9" opacity=".95"/>
+          </g>
+          <g fill="#b8894a" opacity=".55">
+            <circle cx="96" cy="120" r="4"/><circle cx="342" cy="104" r="5"/><circle cx="370" cy="170" r="3"/><circle cx="74" cy="186" r="3"/><circle cx="310" cy="150" r="2.5"/>
+          </g>
+          <g transform="translate(330 60)">
+            <rect width="54" height="54" rx="8" fill="#b23a2e"/>
+            <text x="27" y="35" text-anchor="middle" font-family="Noto Serif TC,serif" font-weight="900" font-size="21" fill="#fff">現做</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="story" class="alt">
+    <div class="wrap">
+      <div class="sec-head"><small>OUR STORY</small><h2>我們的故事</h2></div>
+      <div class="story">
+        <div>
+          <p><strong>這裡放您的品牌故事。</strong>例如：民國八十幾年，阿嬤在市場口擺了第一個攤子，靠的是一只石臼和一雙手。</p>
+          <p>三十年過去，攤子變成了店面，做法卻沒有變：選用在地圓糯米，前一晚浸泡，清晨蒸熟後趁熱搥打，不加防腐劑，也不用機器代打。</p>
+          <p>老客人常說，吃得出來不一樣。我們想把這份味道，介紹給更多還沒來過的人。</p>
+        </div>
+        <ol class="steps">
+          <li><i>壹</i><div><b>選米浸泡</b><span>在地圓糯米，浸泡一整夜。</span></div></li>
+          <li><i>貳</i><div><b>蒸熟搥打</b><span>清晨現蒸，趁熱搥到出筋。</span></div></li>
+          <li><i>參</i><div><b>手工包餡</b><span>花生、芝麻、紅豆，每天現炒現煮。</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="products">
+    <div class="wrap">
+      <div class="sec-head"><small>PRODUCTS</small><h2>經典口味</h2></div>
+      <div class="grid">
+        <article class="card"><div class="pic" style="background:#f6ecd9"><svg width="120" viewBox="0 0 120 90"><ellipse cx="60" cy="52" rx="46" ry="32" fill="#fffaf1" stroke="#eadfcb" stroke-width="2"/><g fill="#c59a5e"><circle cx="44" cy="44" r="2.5"/><circle cx="58" cy="38" r="2.5"/><circle cx="72" cy="46" r="2.5"/><circle cx="52" cy="56" r="2.5"/><circle cx="68" cy="60" r="2.5"/></g></svg></div><div class="body"><h3>花生麻糬<span class="tag">人氣</span></h3><p>現炒花生粉，香氣最足的招牌。</p><div class="price">$25 <small>／顆（示意）</small></div></div></article>
+        <article class="card"><div class="pic" style="background:#ebe7e4"><svg width="120" viewBox="0 0 120 90"><ellipse cx="60" cy="52" rx="46" ry="32" fill="#4a4441" stroke="#37312e" stroke-width="2"/><ellipse cx="46" cy="42" rx="12" ry="6" fill="#6b635f"/></svg></div><div class="body"><h3>芝麻麻糬</h3><p>黑芝麻研磨成粉，濃而不膩。</p><div class="price">$25 <small>／顆（示意）</small></div></div></article>
+        <article class="card"><div class="pic" style="background:#f7e4e1"><svg width="120" viewBox="0 0 120 90"><ellipse cx="60" cy="52" rx="46" ry="32" fill="#f2c9c4" stroke="#e3b0aa" stroke-width="2"/><ellipse cx="46" cy="42" rx="12" ry="6" fill="#fbe3df"/></svg></div><div class="body"><h3>紅豆麻糬</h3><p>自家熬煮的紅豆餡，保留顆粒口感。</p><div class="price">$25 <small>／顆（示意）</small></div></div></article>
+        <article class="card"><div class="pic" style="background:#eef1dd"><svg width="120" viewBox="0 0 120 90"><ellipse cx="60" cy="52" rx="46" ry="32" fill="#cfd9a8" stroke="#b7c38b" stroke-width="2"/><ellipse cx="46" cy="42" rx="12" ry="6" fill="#e6edc9"/></svg></div><div class="body"><h3>艾草麻糬</h3><p>加入新鮮艾草，帶一點草本清香。</p><div class="price">$30 <small>／顆（示意）</small></div></div></article>
+        <article class="card"><div class="pic" style="background:#f6efe0"><svg width="120" viewBox="0 0 120 90"><ellipse cx="60" cy="52" rx="46" ry="32" fill="#fffaf1" stroke="#eadfcb" stroke-width="2"/><circle cx="60" cy="50" r="15" fill="#e8553f"/><path d="M60 35c-3-5 3-8 6-5" stroke="#5c8a3a" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div><div class="body"><h3>草莓大福<span class="tag">季節</span></h3><p>冬季限定，整顆新鮮草莓。</p><div class="price">$60 <small>／顆（示意）</small></div></div></article>
+        <article class="card"><div class="pic" style="background:#f3ead8"><svg width="120" viewBox="0 0 120 90"><rect x="22" y="30" width="76" height="44" rx="8" fill="#e9d3a4" stroke="#d3ba85" stroke-width="2"/><g fill="#fffaf1" stroke="#eadfcb"><ellipse cx="42" cy="52" rx="12" ry="9"/><ellipse cx="60" cy="52" rx="12" ry="9"/><ellipse cx="78" cy="52" rx="12" ry="9"/></g></svg></div><div class="body"><h3>綜合六入盒</h3><p>六種口味各一，自己吃或分享都剛好。</p><div class="price">$160 <small>／盒（示意）</small></div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="gift" class="alt">
+    <div class="wrap">
+      <div class="sec-head"><small>NEW YEAR GIFT</small><h2>年節禮盒預購</h2></div>
+      <div class="gift">
+        <div class="gift-box">
+          <h3>團圓禮盒・十二入</h3>
+          <div>六種口味各兩顆，附提袋，適合拜年、送客戶。</div>
+          <ul>
+            <li>出貨前一天現做</li>
+            <li>門市自取或冷藏宅配</li>
+            <li>十盒以上另有企業優惠</li>
+          </ul>
+          <div class="big">$380 <small>／盒（示意）</small></div>
+        </div>
+        <form id="order" novalidate>
+          <h3>填寫預購單</h3>
+          <div class="row">
+            <div><label for="n">姓名</label><input id="n" name="name" autocomplete="name" required></div>
+            <div><label for="p">電話</label><input id="p" name="tel" type="tel" inputmode="tel" autocomplete="tel" required></div>
+          </div>
+          <div class="row">
+            <div><label for="q">數量（盒）</label><input id="q" name="qty" type="number" min="1" value="2" inputmode="numeric" required></div>
+            <div><label for="w">取貨方式</label><select id="w" name="way"><option>門市自取</option><option>冷藏宅配</option></select></div>
+          </div>
+          <label for="d">希望取貨或到貨日期</label><input id="d" name="date" type="date">
+          <label for="m">備註</label><textarea id="m" name="memo" rows="2" placeholder="例如：需要統編、分開包裝"></textarea>
+          <button class="btn btn-red" type="submit" style="width:100%;margin-top:18px">送出預購</button>
+          <p class="note">正式版送出後，訂單會自動寄到店家信箱或 LINE，並回覆客人確認訊息。</p>
+          <div class="ok" id="ok" role="status">已收到預購（示範）。小計 <b id="sum"></b>，我們會以電話與您確認。</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap">
+      <div class="sec-head"><small>VISIT US</small><h2>門市資訊</h2></div>
+      <div class="info">
+        <dl>
+          <div><dt>地址</dt><dd>這裡放門市地址（可點擊開啟 Google 地圖導航）</dd></div>
+          <div><dt>營業時間</dt><dd>週二至週日 08:00 – 18:00，售完為止<br>週一公休</dd></div>
+          <div><dt>電話</dt><dd><a href="tel:0000000000">00-000-0000</a>（手機點了直接撥號）</dd></div>
+          <div><dt>LINE</dt><dd>加入官方帳號，可直接詢問與訂購</dd></div>
+        </dl>
+        <div class="map">正式版在這裡嵌入 Google 地圖<br>客人可一鍵導航到門市</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>手作麻糬老舖</b>
+    <div style="margin-top:8px">示範頁面，所有內容皆為暫放。</div>
+  </div>
+</footer>
+
+<div class="dock">
+  <a class="btn btn-line" href="#visit">LINE 詢問</a>
+  <a class="btn btn-red" href="#gift">預購禮盒</a>
+</div>
+
+<script>
+  const form = document.getElementById('order');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const qty = Math.max(1, parseInt(form.qty.value, 10) || 1);
+    document.getElementById('sum').textContent = '$' + (qty * 380).toLocaleString('zh-TW');
+    document.getElementById('ok').style.display = 'block';
+  });
+</script>
+</body>
+</html>
